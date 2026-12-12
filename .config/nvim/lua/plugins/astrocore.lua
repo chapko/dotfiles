@@ -142,11 +142,5 @@ return {
         ["<D-Space>"] = { "<Nop>" }, -- conflicts with hyprland Win+Space language switch
       },
     },
-    sessions = {
-      autosave = {
-        last = true,
-        cwd = true,
-      },
-    },
   },
 }

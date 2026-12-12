@@ -1,5 +1,6 @@
 return {
   "nvim-neo-tree/neo-tree.nvim",
+  commit = "c0f8fd0498e0fe91eea77157d23f47dc865634ac", -- https://github.com/chapko/neo-tree.nvim/tree/fixes
   opts = {
     default_component_configs = {
       indent = { padding = 0, indent_size = 2 },

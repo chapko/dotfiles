@@ -3,3 +3,4 @@ _local/
 
 .lazy.lua
 mise.toml
+.claude/settings.local.json

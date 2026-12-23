@@ -5,8 +5,8 @@ hl.config({
 		-- sensitivity = -0.25,
 		accel_profile = "flat",
 
-		kb_layout = "us,ru",
-		kb_options = "compose:ralt,grp:win_space_toggle",
+		kb_layout = "us,ru,by",
+		kb_options = "compose:ralt",
 	},
 	-- Uncomment the section below to enable software cursors; this can help with cursor display or behavior issues
 	-- cursor = {

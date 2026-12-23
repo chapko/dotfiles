@@ -1,5 +1,7 @@
 -- CachyOS Hyprland Configuration
 
+local utils = require("config.utils")
+
 require("config.animations")
 require("config.autostart")
 require("config.colors")
@@ -18,3 +20,6 @@ require("noctalia").apply_theme()
 
 -- optional per machine configuration
 pcall(require, "local")
+
+-- globally define format for `hyprctl repl` debugging
+FORMAT = utils.format

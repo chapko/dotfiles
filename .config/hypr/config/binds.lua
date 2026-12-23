@@ -225,3 +225,30 @@ hl.bind(mainMod .. " + CONTROL + mouse_down", hl.dsp.focus({ workspace = "m+1" }
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special" }))
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special())
+
+--------------------------
+---- KEYBOARD LAYOUTS ----
+--------------------------
+
+-- 0 = en, 1 = ru, 2 = by
+local function main_layout()
+	for _, device in ipairs(hl.get_devices()) do
+		if device.type == "keyboard" and device.main then
+			return device.active_layout_index
+		end
+	end
+end
+
+local function set_layout(index)
+	hl.dispatch(hl.dsp.exec_cmd("hyprctl switchxkblayout all " .. index))
+end
+
+-- Win+Space: en <-> ru (from by, goes to en)
+hl.bind("SUPER + SPACE", function()
+	set_layout(main_layout() == 0 and 1 or 0)
+end)
+
+-- Win+Shift+Space: by
+hl.bind("SUPER + SHIFT + SPACE", function()
+	set_layout(2)
+end)

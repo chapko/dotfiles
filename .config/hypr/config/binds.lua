@@ -15,12 +15,24 @@ end
 
 -- Window manipulation
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("hyprctl kill"))
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + CTRL + F", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + D", hl.dsp.window.fullscreen({ mode = 1 }))
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + Grave", hl.dsp.layout("togglesplit"))
-hl.bind(mainMod .. " + T", hl.dsp.window.pin({ action = "toggle" }))
+hl.bind(mainMod .. " + Q", hl.dsp.window.close(), {
+	description = "Window: Close",
+})
+hl.bind(mainMod .. " + CTRL + F", hl.dsp.window.float({ action = "toggle" }), {
+	description = "Window: Toggle Floating",
+})
+hl.bind(mainMod .. " + D", hl.dsp.window.fullscreen({ mode = 1 }), {
+	description = "Window: Toggle Full Size",
+})
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(), {
+	description = "Window: Toggle Fullscreen",
+})
+hl.bind(mainMod .. " + Grave", hl.dsp.layout("togglesplit"), {
+	description = "Layout: Toggle Split",
+})
+hl.bind(mainMod .. " + T", hl.dsp.window.pin({ action = "toggle" }), {
+	description = "Window: Toggle Pin",
+})
 
 -- Change focus
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
@@ -83,24 +95,65 @@ hl.bind(mainMod .. " + code:86", function()
 	zoomfunction(0.3)
 end, { repeating = true })
 
+-- Debug
+hl.bind(mainMod .. " + Delete", function()
+	local w = hl.get_active_window()
+	if w == nil then
+		return
+	end
+
+	hl.notification.create({
+		text = require("config.utils").print_window(w),
+		timeout = 5000,
+	})
+end)
+
 ------------------
 ---- LAUNCHER ----
 ------------------
 
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(launchPrefix .. "xdg-terminal-exec tmux new"))
-hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(launchPrefix .. "xdg-terminal-exec"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
-hl.bind("XF86Calculator", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(launchPrefix .. BROWSER))
-hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
-hl.bind("ALT + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))
-hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo"))
-hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd(noctCall .. "session lock"))
-hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
-hl.bind("CONTROL + SHIFT + Space", hl.dsp.exec_cmd(launchPrefix .. "1password"))
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(launchPrefix .. "xdg-terminal-exec tmux new"), {
+	description = "Launch: Terminal (Tmux)",
+})
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(launchPrefix .. "xdg-terminal-exec"), {
+	description = "Launch: Terminal",
+})
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER), {
+	description = "Launch: File Manager (" .. FILE_MANAGER .. ")",
+})
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR), {
+	description = "Launch: Calculator (" .. CALCULATOR .. ")",
+})
+hl.bind("XF86Calculator", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR), {
+	description = "Launch: Calculator (" .. CALCULATOR .. ")",
+})
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(launchPrefix .. BROWSER), {
+	description = "Launch: Browser (" .. BROWSER .. ")",
+})
+hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"), {
+	description = "Launch: Task Manager (btop)",
+})
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd(noctCall .. "settings-toggle"), {
+	description = "Noctalia: Settings",
+})
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"), {
+	description = "Noctalia: Control Center",
+})
+hl.bind("ALT + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"), {
+	description = "Launcher",
+})
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo"), {
+	description = "Emoji Picker",
+})
+hl.bind(mainMod .. " + CONTROL + L", hl.dsp.exec_cmd(noctCall .. "session lock"), {
+	description = "Lock Session",
+})
+hl.bind(mainMod .. " + ALT + C", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"), {
+	description = "Toggle Session Panel",
+})
+hl.bind("CONTROL + SHIFT + Space", hl.dsp.exec_cmd(launchPrefix .. "1password"), {
+	description = "Launch: 1Password",
+})
 
 ---------------------------
 ---- HARDWARE CONTROLS ----
@@ -127,12 +180,20 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"),
 -------------------
 
 -- Screen Capture
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a -n"))
-hl.bind("Print", hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a -n"), {
+	description = "Color Picker",
+})
+hl.bind("Print", hl.dsp.exec_cmd(noctCall .. "screenshot-region"), {
+	description = "Screenshot: Region",
+})
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"), {
+	description = "Screenshot: Fullscreen",
+})
 
 -- Theming and Wallpaper
-hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"), {
+	description = "Wallpaper",
+})
 
 -- Clipboard
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard"))

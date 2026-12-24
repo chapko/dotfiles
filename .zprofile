@@ -9,8 +9,12 @@ export GPG_TTY=$(tty)      # https://stackoverflow.com/a/40528629
 
 export BAT_THEME="Solarized (light)"
 
-if command -v pyenv &> /dev/null; then
-  export PYENV_ROOT="$HOME/.pyenv"
-  export PATH="$PYENV_ROOT/bin:$PATH"
-  eval "$(pyenv init --path)"
+# Docker on Mac
+if test -d "$HOME/.docker/bin"; then
+  export PATH="$PATH:/Users/eugene/.docker/bin"
+fi
+
+# MacPorts
+if test -f /opt/local/bin/port; then
+  export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 fi

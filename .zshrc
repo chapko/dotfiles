@@ -78,8 +78,3 @@ fi
 if [[ -f "$HOME/.zshrc.local" ]]; then
     source "$HOME/.zshrc.local"
 fi
-
-# gpg pinentry in vscode
-if [[ -n "$VSCODE_INJECTION" ]]; then
-    export GPG_TTY=$(tty)
-fi
